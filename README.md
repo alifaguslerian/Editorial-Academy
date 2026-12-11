@@ -1,164 +1,130 @@
+<div align="center">
+
 # The Editorial Academy
 
-A premium editorial education platform UI — dark-elegant, executive-class, built with vanilla HTML, Tailwind CSS (CDN), and vanilla JavaScript. No build step, no framework, no dependencies beyond CDN links.
+**Executive education & luxury editorial learning platform — rebuilt with Astro, Pure JavaScript, and Tailwind CSS v4.**
+
+![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Static Build](https://img.shields.io/badge/Output-11_Static_Routes-131b2e?style=for-the-badge)
+
+[Explore Docs](./docs/prd.md) · [Architecture Guide](./docs/architecture.md) · [Getting Started](#-getting-started)
+
+</div>
 
 ---
 
-## Project Structure
+![The Editorial Academy — Home](./docs/screenshots/home.png)
+
+## Visual Preview
+
+| Course Catalog (`/curricula`) | Curated Archive (`/library`) |
+| :---: | :---: |
+| ![Curricula Catalog](./docs/screenshots/curricula.png) | ![Resource Library](./docs/screenshots/library.png) |
+
+| Discipline Tracks & Live Credential Preview (`/certifications`) |
+| :---: |
+| ![Certifications](./docs/screenshots/certifications.png) |
+
+---
+
+## Key Features
+
+- **11 Unified Editorial Routes:** One shared `BaseLayout.astro`, one compiled Tailwind v4 `@theme` design system (`#fcf8fa` alabaster, `#131b2e` midnight navy, `#735c00` muted gold, `Manrope` + `Source Sans 3`), and zero duplicated navbars or footers.
+- **Persistent Cart & Bookmarks (`localStorage`):** Live navbar count badges, slide-over **Enrollment Cart Drawer** with subtotal & demo checkout, and **Bookmarks Drawer** syncing across pages via custom events.
+- **Interactive Course Detail Modal:** Click any masterclass on `/`, `/curricula`, `/instructors`, or `/certifications` to inspect its full module syllabus, duration, instructor, and enroll/bookmark actions.
+- **Multi-Dimensional Catalog Filtering:** Debounced search, discipline categories, experience level, minimum rating, tuition range, sorting, and pagination across **24 executive masterclasses** and **16 curated library resources**.
+- **Interactive Digital Credential Preview:** Type your name and pick a discipline track on `/certifications` to preview your personalized certificate in real time and copy its Credential ID.
+- **Instructor ↔ Course Cross-Linking:** Browse **24 active faculty practitioners** on `/instructors` and open the masterclasses they teach directly.
+- **XSS-Safe Help Center Search:** Live dropdown filtering across topics and FAQs with smooth scroll, auto-expanded accordions, and strict `textContent` DOM rendering.
+- **Scroll-Spy Legal Pages:** `/terms` and `/privacy` share the exact institutional design system with sticky `IntersectionObserver` Table of Contents navigation.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    Data["src/data/*.js<br/>Courses, Library, Faculty, Legal"] --> Pages["src/pages/*.astro<br/>11 Static Routes"]
+    Layout["BaseLayout.astro<br/>Navbar, Footer, GlobalOverlays"] --> Pages
+    CSS["global.css<br/>Tailwind v4 @theme"] --> Layout
+    Store["store.js<br/>localStorage + CustomEvent"] <--> Scripts["src/scripts/*.js<br/>Filters, Modals, Preview"]
+    Scripts --> Pages
+```
+
+### Project Structure
 
 ```plaintext
 Editorial-Academy/
-├── index.html           # Landing page
-├── about.html           # Brand story, mission, testimonials, impact stats
-├── careers.html         # Careers and team culture page with sticky sub-nav
-├── curricula.html       # Course catalog with filters, search, and pagination
-├── library.html         # Resource library with featured hero, filters, and masterworks
-├── instructors.html     # Faculty directory with search and discipline pills
-├── certifications.html  # Certification track explorer with credential preview
-├── press.html           # Newsroom/press page with stories, stats, and media contact
-├── HelpCenter.html      # Support hub with FAQ accordion and article search
-├── termsofservice.html  # Terms of service page with sidebar TOC and nav highlight
-├── style.css            # Global stylesheet and shared custom utility classes
-├── script.js            # Global page helpers and page-specific render logic
-├── HelpCenterScript.js  # Help Center FAQ and search behavior
-├── tos.js               # Terms of Service section tracking and TOC state
-└── README.md            # Project documentation
+├── docs/
+│   ├── screenshots/            # Desktop UI previews
+│   ├── prd.md                  # Product Requirements Document
+│   └── architecture.md         # Technical architecture & conventions
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── layouts/
+│   │   └── BaseLayout.astro
+│   ├── components/
+│   │   ├── layout/             # Navbar, MobileMenu, Footer
+│   │   └── overlays/           # CartDrawer, BookmarksDrawer, Modals, Toast
+│   ├── data/                   # 9 decoupled JS data modules
+│   ├── scripts/                # 10 modular ES client scripts
+│   ├── styles/
+│   │   └── global.css          # Tailwind v4 entry & design tokens
+│   └── pages/                  # 11 Astro routes
+├── astro.config.mjs
+├── vercel.json                 # Permanent redirects from legacy *.html URLs
+└── package.json
 ```
 
 ---
 
-## Pages
+## Sitemap
 
-### `index.html` — Landing Page
-
-- Fixed top navigation with blur backdrop
-- Hero section with bold headline, membership CTA, and supporting action buttons
-- Promo banner with featured Winter Elite Pass offer
-- Trending courses preview in an asymmetric bento grid
-- Social proof testimonials and brand logo section
-- Final CTA and footer with multi-column links
-
-### `about.html` — About Us
-
-- Company narrative and mission-focused brand story
-- Hero image, news ticker, and video play-style CTA
-- Global impact stats, testimonial cards, and values section
-- Final call-to-action section with alumni and trust messaging
-
-### `careers.html` — Careers Page
-
-- Main navbar plus sticky subsection navigation
-- Recruitment story with employee testimonials and spotlight cards
-- Team bio sections and department showcase
-- Perks & benefits grid with polished UI cards
-- Locations section and CTA to apply or explore roles
-
-### `curricula.html` — Course Catalog
-
-- Live search and filter sidebar
-- Course listing with category, level, rating, and tuition filters
-- Responsive course grid rendered by JS
-- Pagination with hover states and ellipsis
-- Clear filters button to reset selection
-
-### `library.html` — Resource Library
-
-- Featured resource hero card for highlighted content
-- Library search, discipline and type filters, and access-level selection
-- Paginated resource grid with sorting options
-- Instructor masterworks gallery with hover reveal effect
-
-### `instructors.html` — Faculty Directory
-
-- Searchable instructor roster
-- Discipline filter pills for Visual Narrative, Digital Strategy, Editorial Design, and more
-- Responsive instructor grid with staff details and role tags
-
-### `certifications.html` — Certification Tracks
-
-- Certification track overview with 5 discipline programs
-- How-it-works section with step-by-step enrollment path
-- Expandable track cards that reveal course lists on click
-- Digital credential preview and alumni credential holders section
-
-### `press.html` — Press Room
-
-- Newsroom hero messaging and media contact panel
-- Press stats section with founders, practitioners, and global reach
-- Story cards with hover interactions and modal-style article preview
-- Press filters, featured assets, and call-to-action for media enquiries
-
-### `HelpCenter.html` — Help Center
-
-- Search bar and categorized support cards
-- FAQ accordion interface for common questions
-- Popular articles, tags, and contact card
-- Article overlay/modal for in-page detail display
-
-### `termsofservice.html` — Terms of Service
-
-- Fixed top navigation and breadcrumb path
-- Sidebar table of contents for easy section jumps
-- Legal terms, privacy, and policy sections
-- `tos.js` drives active TOC highlighting as users scroll
+| Route | Highlights |
+| :--- | :--- |
+| `/` | Editorial hero, live Winter Elite Pass countdown, trending bento grid, testimonials |
+| `/curricula` | 24 courses, category/level/rating/price filters, sort, pagination, syllabus modal |
+| `/library` | Featured monograph, 15 filterable publications, reader modal, 6 Instructor Masterworks |
+| `/instructors` | 24 faculty profiles, search, discipline pills, clickable course cross-links |
+| `/certifications` | 5 expandable discipline tracks, bundle enrollment, live interactive certificate preview |
+| `/about` | Institutional story, global metrics, four editorial principles |
+| `/careers` | Culture & perks, open roles, London / Copenhagen / New York studios |
+| `/press` | Featured coverage, category-filtered newsroom archive, story reader modal |
+| `/help-center` | XSS-safe live search, expandable categories, FAQ accordion, structured guides |
+| `/terms` | Terms of Service with sticky scroll-spy Table of Contents |
+| `/privacy` | Privacy Policy & local storage transparency with scroll-spy TOC |
 
 ---
 
-## Key JavaScript Files
+## Getting Started
 
-### `script.js`
+### Prerequisites
+- **Node.js** `18+` and **npm**
 
-This file contains shared page utilities and dynamic render logic for multiple pages.
-
-- Navigation helpers for active link styling and scroll shadow
-- Smooth scrolling for anchor links
-- Mobile hamburger menu support when used
-- Page-specific renderers for `curricula.html`, `library.html`, `instructors.html`, and `certifications.html`
-- Guard clauses ensure functions only execute on matching pages
-
-### `HelpCenterScript.js`
-
-- FAQ accordion toggle logic
-- Category expand/collapse interactions
-- Search keyboard handling for the help center page
-
-### `tos.js`
-
-- Intersection Observer for legal page section tracking
-- Active link state updates in the sidebar TOC
-
----
-
-## Design System
-
-Built with Tailwind CSS via CDN and custom theme extensions. The product uses a refined editorial palette, premium typography, and subtle motion effects.
-
-- Fonts: `Manrope` for headlines and `Inter` for body text
-- Accent palette: dark navy, gold/tawny highlights, soft surface backgrounds
-- Lightweight custom CSS in `style.css` supports site-wide utilities
-- Page-specific inline styles support hero visuals, cards, ticker tape, and modal UI
-
----
-
-## How to Run
-
-Open any page directly in a browser, or run a simple local server for best behavior.
+### Local Development
 
 ```bash
-cd 'C:\Users\user\HTML\Editorial-Academy\Editorial-Academy'
-python -m http.server 8000
+git clone https://github.com/alifaguslerian/Editorial-Academy.git
+cd Editorial-Academy
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+Visit `http://localhost:4321` in your browser.
+
+### Production Build & Preview
+
+```bash
+npm run build
+npm run preview
+```
 
 ---
 
-## Notes
+## Documentation
 
-- The repo is designed as a static marketing and product showcase site for an editorial learning platform
-- All styling comes from Tailwind CDN plus project-specific custom CSS
-- No build step or package manager is required
-- `HelpCenterScript.js` powers the FAQ accordion, category toggles, and search behavior on `HelpCenter.html`
-- `tos.js` powers Table of Contents active state highlighting on `termsofservice.html`
-- Page-specific code is contained in inline scripts and separate JS files, while shared UI behavior is in `script.js`
-- Images and fonts are loaded from external CDN sources, so the project runs as a static site without local image assets
+- [**Product Requirements Document (PRD)**](./docs/prd.md) — Scope, sitemap, interactive flows, and design principles.
+- [**Architecture Guide**](./docs/architecture.md) — Folder conventions, client state store, DOM security, and legacy redirect strategy.
