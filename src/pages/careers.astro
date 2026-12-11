@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { openRoles, perks, offices } from '../data/careers.js';
+---
+
+<BaseLayout
+  title="Careers"
+  description="Join the editorial, engineering, and design teams building The Editorial Academy."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-7xl mx-auto">
+    <header class="mb-20 max-w-3xl">
+      <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">Careers</span>
+      <h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-primary leading-tight">
+        Why The Editorial Academy?
+      </h1>
+      <p class="mt-5 text-lg md:text-xl text-secondary leading-relaxed font-light">
+        We are a calm, craft-obsessed team of editors, engineers, and art directors raising the bar for digital education.
+      </p>
+    </header>
+
+    <!-- ── Perks & Culture ── -->
+    <section class="mb-20">
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Culture</span>
+        <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Perks &amp; Benefits</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {perks.map((perk) => (
+          <article class="p-6 rounded-lg bg-surface-container-lowest border border-outline-variant/30">
+            <div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-tertiary">{perk.icon}</span>
+            </div>
+            <h3 class="font-headline font-bold text-base text-primary mb-2">{perk.title}</h3>
+            <p class="text-xs sm:text-sm text-secondary leading-relaxed">{perk.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Open Roles ── -->
+    <section id="open-roles" class="mb-20">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Opportunities</span>
+          <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Open Roles</h2>
+        </div>
+        <span class="text-sm text-secondary font-medium">{openRoles.length} positions open</span>
+      </div>
+
+      <div class="space-y-4">
+        {openRoles.map((role) => (
+          <article class="p-6 md:p-8 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-surface-container text-tertiary rounded-sm">
+                  {role.department}
+                </span>
+                <span class="text-xs text-secondary">{role.location} · {role.type}</span>
+              </div>
+              <h3 class="font-headline font-bold text-xl text-primary mb-1.5">{role.title}</h3>
+              <p class="text-sm text-secondary max-w-2xl">{role.summary}</p>
+            </div>
+            <button
+              type="button"
+              data-open-auth="join"
+              class="shrink-0 px-6 py-3 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-primary/85 transition-colors cursor-pointer"
+            >
+              Apply Now
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Locations ── -->
+    <section>
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Studios</span>
+        <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Our Locations</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {offices.map((o) => (
+          <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant/25">
+            <h3 class="font-headline font-extrabold text-xl text-primary mb-1">{o.city}</h3>
+            <p class="text-xs font-bold uppercase tracking-widest text-tertiary mb-3">{o.role}</p>
+            <p class="text-sm text-secondary">{o.address}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

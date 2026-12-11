@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { helpCategories, faqs, helpArticles } from '../data/helpCenter.js';
+
+const popularArticles = Object.values(helpArticles);
+---
+
+<BaseLayout
+  title="Help Center"
+  description="Search guides, FAQs, billing help, and technical troubleshooting for The Editorial Academy."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-6xl mx-auto">
+    <!-- ── Hero & Search ── -->
+    <header class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">Support Hub</span>
+      <h1 class="text-5xl md:text-6xl font-extrabold font-headline tracking-tighter text-primary mb-5">
+        Help Center
+      </h1>
+      <p class="text-secondary text-base md:text-lg mb-8">
+        Search guides, billing questions, certification instructions, or technical fixes.
+      </p>
+
+      <div id="help-search-wrap" class="relative text-left">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+        <input
+          id="help-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Search topics, e.g. refund, Elite Pass, certificate..."
+          class="w-full pl-12 pr-4 py-4 rounded-lg bg-surface-container-lowest border border-outline-variant/50 focus:border-primary focus:outline-none text-sm shadow-sm"
+        />
+        <div
+          id="help-search-dropdown"
+          class="hidden absolute left-0 right-0 top-[calc(100%+8px)] z-30 bg-surface-container-lowest border border-outline-variant/40 rounded-lg shadow-xl max-h-80 overflow-y-auto"
+        ></div>
+      </div>
+    </header>
+
+    <!-- ── Support Categories ── -->
+    <section class="mb-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Browse Topics</span>
+        <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">How can we help?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {helpCategories.map((cat) => (
+          <article
+            id={cat.id}
+            class="p-6 rounded-lg bg-surface-container-lowest border border-outline-variant/30 transition-all"
+          >
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-tertiary text-[20px]">{cat.icon}</span>
+              </div>
+              <button
+                type="button"
+                data-cat-toggle={`cat-panel-${cat.id}`}
+                aria-expanded="false"
+                aria-label={`Expand ${cat.title}`}
+                class="p-1.5 rounded-full hover:bg-surface-container text-secondary hover:text-primary transition-colors cursor-pointer"
+              >
+                <span data-cat-icon class="material-symbols-outlined text-[20px]">add</span>
+              </button>
+            </div>
+
+            <h3 class="font-headline font-bold text-lg text-primary mb-2">{cat.title}</h3>
+            <p class="text-sm text-secondary leading-relaxed">{cat.summary}</p>
+
+            <div id={`cat-panel-${cat.id}`} class="accordion-panel">
+              <div class="pt-4 mt-4 border-t border-outline-variant/25 space-y-2.5">
+                <ul class="space-y-1.5 text-xs text-on-surface-variant">
+                  {cat.details.map((d) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-tertiary font-bold">•</span>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  data-open-help-article={cat.articleId}
+                  class="mt-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-primary hover:text-tertiary cursor-pointer"
+                >
+                  Read Full Guide
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Popular Articles ── -->
+    <section class="mb-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Guides</span>
+        <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Popular Articles</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {popularArticles.map((art) => (
+          <button
+            type="button"
+            data-open-help-article={art.id}
+            class="p-6 rounded-lg bg-surface-container-low border border-outline-variant/25 hover:border-primary text-left flex items-center justify-between gap-4 transition-colors cursor-pointer"
+          >
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary block mb-1">
+                {art.tag}
+              </span>
+              <span class="font-headline font-bold text-base text-primary block">{art.title}</span>
+            </div>
+            <span class="material-symbols-outlined text-secondary shrink-0">arrow_forward</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── FAQ Accordion ── -->
+    <section class="mb-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Quick Answers</span>
+        <h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Frequently Asked</h2>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <div id={faq.id} class="rounded-lg border border-outline-variant/30 bg-surface-container-lowest overflow-hidden transition-all">
+            <button
+              type="button"
+              data-faq-btn={`panel-${faq.id}`}
+              aria-expanded="false"
+              class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-surface-container-low/60 transition-colors cursor-pointer"
+            >
+              <span class="font-headline font-bold text-base text-primary">{faq.question}</span>
+              <span data-faq-icon class="material-symbols-outlined text-secondary transition-transform duration-200 shrink-0">
+                expand_more
+              </span>
+            </button>
+            <div id={`panel-${faq.id}`} data-faq-panel class="accordion-panel">
+              <div class="px-6 pb-5 text-sm text-secondary leading-relaxed border-t border-outline-variant/20 pt-4">
+                {faq.answer}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Contact Card ── -->
+    <section class="p-8 md:p-12 rounded-lg bg-primary-container text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-tertiary-fixed block mb-2">Direct Support</span>
+        <h2 class="font-headline text-2xl md:text-3xl font-extrabold mb-2">Still need assistance?</h2>
+        <p class="text-sm text-on-primary-container max-w-xl">
+          Our editorial support specialists respond within one business day for billing, enterprise seats, and credential verification.
+        </p>
+      </div>
+      <a
+        href="mailto:support@editorialacademy.example"
+        class="px-7 py-3.5 bg-tertiary text-white text-xs font-bold uppercase tracking-widest rounded hover:bg-tertiary/90 transition-colors shrink-0"
+      >
+        Contact Support
+      </a>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/helpCenter.js';
+  </script>
+</BaseLayout>

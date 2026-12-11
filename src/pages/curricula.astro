@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COURSE_CATEGORIES, COURSE_LEVELS } from '../data/courses.js';
+---
+
+<BaseLayout
+  title="Curricula"
+  description="Browse 24 executive masterclasses across Visual Narrative, Digital Strategy, Editorial Design, Typography, and Artificial Intelligence."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-[1600px] mx-auto">
+    <header class="mb-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">
+            Executive Education
+          </span>
+          <h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-primary leading-tight">
+            Curricula
+          </h1>
+          <p class="mt-5 text-lg md:text-xl text-secondary leading-relaxed font-light">
+            Precision-engineered learning paths for the modern digital curator. Click any masterclass to inspect its full syllabus.
+          </p>
+        </div>
+
+        <div class="w-full md:w-96">
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+            <input
+              id="curricula-search"
+              type="text"
+              placeholder="Search masterclasses or instructors..."
+              class="w-full pl-12 pr-4 py-3.5 bg-surface-container-low border-b border-outline-variant/50 focus:border-primary focus:outline-none text-sm"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
+      <!-- ── Sidebar Filters ── -->
+      <aside class="w-full lg:w-64 shrink-0 space-y-9">
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase mb-4 text-primary font-headline">Categories</h2>
+          <div id="category-filters" class="space-y-3">
+            {COURSE_CATEGORIES.map((category) => (
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input type="checkbox" value={category} class="w-4 h-4 accent-black rounded-sm cursor-pointer" />
+                <span class="text-sm text-secondary group-hover:text-primary transition-colors">{category}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase mb-4 text-primary font-headline">Experience Level</h2>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="level" value="All" checked class="w-4 h-4 accent-black cursor-pointer" />
+              <span class="text-sm text-primary font-medium">All Levels</span>
+            </label>
+            {COURSE_LEVELS.map((level) => (
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="level" value={level} class="w-4 h-4 accent-black cursor-pointer" />
+                <span class="text-sm text-secondary hover:text-primary">{level}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase mb-4 text-primary font-headline">Minimum Rating</h2>
+          <div class="flex flex-wrap gap-2">
+            {[4.9, 4.8, 4.7].map((r) => (
+              <button
+                type="button"
+                data-rating-filter={r}
+                class="px-3 py-1.5 text-xs font-bold rounded border border-outline-variant/40 text-secondary hover:border-primary transition-colors cursor-pointer"
+              >
+                {r}+ ★
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label for="price-filter" class="block text-xs font-bold tracking-widest uppercase mb-3 text-primary font-headline">
+            Tuition Range
+          </label>
+          <select
+            id="price-filter"
+            class="w-full px-3 py-2.5 text-sm bg-surface-container-low border border-outline-variant/40 rounded focus:border-primary focus:outline-none"
+          >
+            <option value="all">All Prices</option>
+            <option value="under-50">Under $50</option>
+            <option value="50-75">$50 – $75</option>
+            <option value="over-75">Over $75</option>
+          </select>
+        </div>
+
+        <div class="pt-6 border-t border-outline-variant/30">
+          <button
+            id="clear-filters"
+            type="button"
+            class="w-full py-3.5 text-xs font-bold tracking-widest uppercase bg-surface-container-low text-secondary hover:bg-primary hover:text-on-primary transition-colors rounded cursor-pointer"
+          >
+            Clear All Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- ── Course Grid ── -->
+      <div class="flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-outline-variant/20">
+          <p class="text-sm text-secondary">
+            <span id="course-count" class="font-bold text-primary">24</span> Executive Programs available
+          </p>
+          <div class="flex items-center gap-2 text-sm">
+            <label for="sort-select" class="text-secondary">Sort by:</label>
+            <select
+              id="sort-select"
+              class="bg-transparent font-bold text-primary cursor-pointer focus:outline-none"
+            >
+              <option value="rating">Most Prestigious</option>
+              <option value="latest">Latest Release</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: Low to High</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12"></div>
+        <div id="pagination" class="mt-16 flex items-center justify-center gap-3"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import '../scripts/curricula.js';
+  </script>
+</BaseLayout>

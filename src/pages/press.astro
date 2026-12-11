@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pressStats, pressStories, brandPublications } from '../data/press.js';
+
+const categories = ['All', 'Platform', 'AI & Media', 'Design', 'Community'];
+const featured = pressStories.find((s) => s.featured);
+---
+
+<BaseLayout
+  title="Press Room"
+  description="Newsroom announcements, press coverage, institutional metrics, and media contacts for The Editorial Academy."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-7xl mx-auto">
+    <header class="mb-16 max-w-3xl">
+      <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">Newsroom</span>
+      <h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-primary leading-tight">
+        Press Room
+      </h1>
+      <p class="mt-5 text-lg md:text-xl text-secondary leading-relaxed font-light">
+        Coverage, institutional announcements, and editorial assets for journalists and media partners.
+      </p>
+    </header>
+
+    <!-- ── Featured Story ── -->
+    {featured && (
+      <section class="mb-20 bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 aspect-video lg:aspect-auto bg-surface-container">
+            <img src={featured.img} alt={featured.title} class="w-full h-full object-cover" />
+          </div>
+          <div class="lg:col-span-6 p-8 md:p-12 flex flex-col justify-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-tertiary mb-3 block">
+              Featured Coverage · {featured.publication} · {featured.date}
+            </span>
+            <h2 class="font-headline text-2xl md:text-3xl font-extrabold text-primary mb-4 leading-snug">
+              {featured.title}
+            </h2>
+            <p class="text-sm md:text-base text-secondary leading-relaxed mb-6">{featured.summary}</p>
+            <button
+              type="button"
+              data-open-press={featured.id}
+              class="self-start px-6 py-3 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-primary/85 transition-colors cursor-pointer"
+            >
+              Read Full Story
+            </button>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ── Stats ── -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+      {pressStats.map((s) => (
+        <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant/25">
+          <div class="font-headline font-extrabold text-3xl text-primary mb-1">{s.value}</div>
+          <div class="text-xs text-secondary uppercase tracking-widest">{s.label}</div>
+        </div>
+      ))}
+    </section>
+
+    <!-- ── Press Archive with Filters ── -->
+    <section class="mb-20">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <h2 class="font-headline text-3xl font-extrabold text-primary">Press Archive</h2>
+        <div class="flex flex-wrap gap-2">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-press-filter={cat}
+              class:list={[
+                'px-4 py-1.5 text-xs font-bold uppercase tracking-widest rounded-full transition-colors cursor-pointer',
+                idx === 0
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-surface-container-low text-secondary hover:bg-surface-container',
+              ]}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="divide-y divide-outline-variant/30 border-y border-outline-variant/30">
+        {pressStories.map((story) => (
+          <article
+            data-press-card
+            data-press-category={story.category}
+            class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container-low/60 px-4 -mx-4 rounded transition-colors"
+          >
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-tertiary block mb-1">
+                {story.publication} · {story.category} · {story.date}
+              </span>
+              <h3 class="font-headline font-bold text-lg md:text-xl text-primary mb-1">{story.title}</h3>
+              <p class="text-sm text-secondary max-w-2xl">{story.summary}</p>
+            </div>
+            <button
+              type="button"
+              data-open-press={story.id}
+              class="shrink-0 self-start md:self-center text-xs font-bold uppercase tracking-widest text-primary hover:text-tertiary inline-flex items-center gap-1 cursor-pointer"
+            >
+              Read
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Media Contact ── -->
+    <section class="p-8 md:p-12 rounded-lg bg-primary-container text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-tertiary-fixed block mb-2">Media Enquiries</span>
+        <h2 class="font-headline text-2xl md:text-3xl font-extrabold mb-2">Working on a story?</h2>
+        <p class="text-sm text-on-primary-container max-w-xl">
+          Reach our communications desk for faculty interviews, high-resolution imagery, or institutional commentary.
+        </p>
+      </div>
+      <a
+        href="mailto:press@editorialacademy.example"
+        class="px-7 py-3.5 bg-tertiary text-white text-xs font-bold uppercase tracking-widest rounded hover:bg-tertiary/90 transition-colors shrink-0"
+      >
+        press@editorialacademy.example
+      </a>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/press.js';
+  </script>
+</BaseLayout>

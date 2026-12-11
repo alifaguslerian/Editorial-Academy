@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { courses } from '../data/courses.js';
+import { brandPublications } from '../data/press.js';
+
+const featuredCourses = [courses[0], courses[5], courses[11]];
+
+const testimonials = [
+  {
+    quote:
+      'The Grid Systems & White Space curriculum fundamentally transformed how our product team approaches typography and hierarchy.',
+    name: 'Clara Lindqvist',
+    role: 'Principal Brand Designer @ POLESTAR',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&q=80',
+  },
+  {
+    quote:
+      'No filler, no recycled slides—just active creative directors walking through the exact editorial decisions behind iconic work.',
+    name: 'Marcus Reed',
+    role: 'Staff Product Designer @ STRIPE',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80',
+  },
+  {
+    quote:
+      'Our entire editorial studio adopted the AI Governance track. It gave us a shared rubric for craft and provenance.',
+    name: 'Nadia Al-Mansoor',
+    role: 'VP Editorial Strategy @ MONOCLE DIGITAL',
+    avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=120&q=80',
+  },
+];
+---
+
+<BaseLayout title="Home">
+  <!-- ── Hero Section ── -->
+  <section class="relative px-6 md:px-8 py-16 md:py-28 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-block px-3 py-1 mb-6 text-[0.65rem] font-bold tracking-[0.2em] uppercase bg-secondary-container text-on-secondary-container rounded-full">
+          Evolution of Learning
+        </span>
+        <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.08] mb-8 text-primary">
+          The Masterclass for <span class="text-tertiary">Digital Curators</span>.
+        </h1>
+        <p class="text-secondary text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+          Escape the noise of standard education. Access curated curricula from global visionaries designed to transform your perspective into professional mastery.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="/library"
+            class="px-9 py-4 bg-primary text-on-primary font-bold rounded shadow-lg inline-flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+          >
+            Explore Library
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+          </a>
+          <button
+            type="button"
+            data-open-video
+            class="px-9 py-4 bg-surface-container-low border border-outline-variant/40 text-primary font-bold rounded inline-flex items-center justify-center gap-2 hover:bg-surface-container transition-colors cursor-pointer"
+          >
+            Watch Intro
+            <span class="material-symbols-outlined text-[20px]">play_circle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container-highest shadow-2xl relative">
+          <img
+            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80"
+            alt="Minimalist editorial studio workspace"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Promo Banner with Live Countdown ── -->
+  <section class="bg-primary-container py-12 px-6 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-5">
+        <div class="h-14 w-14 bg-tertiary rounded-full flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-white text-3xl">workspace_premium</span>
+        </div>
+        <div>
+          <h2 class="text-white font-headline font-bold text-xl">The Winter Elite Pass</h2>
+          <p class="text-on-primary-container text-sm">
+            Access all 24 executive masterclasses &amp; 5 certifications for a single annual fee.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <div class="flex gap-2" aria-label="Offer countdown">
+          <div class="bg-white/10 px-4 py-2 rounded border border-white/10 text-center min-w-[64px]">
+            <span id="countdown-hours" class="block text-white font-bold text-lg font-headline">08</span>
+            <span class="text-[0.6rem] text-on-primary-container uppercase tracking-widest">Hours</span>
+          </div>
+          <div class="bg-white/10 px-4 py-2 rounded border border-white/10 text-center min-w-[64px]">
+            <span id="countdown-mins" class="block text-white font-bold text-lg font-headline">42</span>
+            <span class="text-[0.6rem] text-on-primary-container uppercase tracking-widest">Mins</span>
+          </div>
+          <div class="bg-white/10 px-4 py-2 rounded border border-white/10 text-center min-w-[64px]">
+            <span id="countdown-secs" class="block text-white font-bold text-lg font-headline">15</span>
+            <span class="text-[0.6rem] text-on-primary-container uppercase tracking-widest">Secs</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-open-auth="join"
+          class="bg-tertiary text-white px-7 py-3 font-bold text-sm rounded hover:bg-tertiary/90 transition-colors cursor-pointer"
+        >
+          Claim Access
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trending Disciplines Bento Grid ── -->
+  <section class="py-20 md:py-24 px-6 md:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+      <div>
+        <span class="text-tertiary font-bold tracking-widest text-xs uppercase mb-3 block">Curated Excellence</span>
+        <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-primary">
+          Trending Disciplines
+        </h2>
+      </div>
+      <a
+        href="/curricula"
+        class="text-primary font-bold text-sm border-b border-primary/30 pb-1 hover:border-primary transition-colors self-start sm:self-auto"
+      >
+        View All Curricula
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {featuredCourses.map((course, idx) => (
+        <article class:list={['group flex flex-col', idx === 0 && 'md:col-span-2']}>
+          <div
+            data-open-course={course.id}
+            role="button"
+            tabindex="0"
+            class:list={[
+              'relative rounded-lg overflow-hidden mb-5 bg-surface-container-low transition-all group-hover:shadow-2xl cursor-pointer',
+              idx === 0 ? 'aspect-video' : 'aspect-square',
+            ]}
+          >
+            <img
+              src={course.img}
+              alt={course.title}
+              class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+            <div class="absolute top-4 right-4">
+              <button
+                type="button"
+                data-bookmark-btn={course.id}
+                data-bookmark-type="course"
+                aria-label={`Bookmark ${course.title}`}
+                class="p-2 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/30 transition-colors cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px]">bookmark</span>
+              </button>
+            </div>
+            <div class="absolute bottom-5 left-5 flex items-center gap-2.5">
+              <div class="bg-tertiary px-3 py-1 rounded-full flex items-center gap-1">
+                <span class="material-symbols-filled text-white text-[14px]">star</span>
+                <span class="text-white text-xs font-bold">{course.rating.toFixed(1)}</span>
+              </div>
+              {course.badge && (
+                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-white text-[11px] font-bold uppercase tracking-widest">
+                  {course.badge}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-1.5 block">
+                {course.category}
+              </span>
+              <h3 class="text-xl md:text-2xl font-headline font-bold mb-2 text-primary group-hover:text-tertiary transition-colors">
+                <button
+                  type="button"
+                  data-open-course={course.id}
+                  class="text-left cursor-pointer"
+                >
+                  {course.title}
+                </button>
+              </h3>
+              <p class="text-secondary text-sm max-w-md mb-3">{course.summary}</p>
+              <div class="flex items-center gap-2">
+                <img src={course.avatar} alt={course.instructor} class="h-6 w-6 rounded-full object-cover" />
+                <span class="text-xs text-secondary font-medium">by {course.instructor}</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xl font-extrabold font-headline text-primary block">${course.price}</span>
+              <span class="text-secondary text-[10px] uppercase tracking-wider">Lifetime</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Publication Trust Strip ── -->
+  <section class="py-12 border-y border-outline-variant/25 bg-surface-container-low/60 px-6">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-center text-[11px] font-bold uppercase tracking-[0.25em] text-outline mb-8">
+        Faculty &amp; Alumni Featured In
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+        {brandPublications.map((pub) => (
+          <span class="font-headline font-extrabold text-sm md:text-base tracking-[0.18em] text-secondary/70">
+            {pub}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="py-20 md:py-24 px-6 md:px-8 max-w-7xl mx-auto">
+    <div class="mb-14 max-w-2xl">
+      <span class="text-tertiary font-bold tracking-widest text-xs uppercase mb-3 block">Social Proof</span>
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-primary">
+        What Our Members Say
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((t) => (
+        <figure class="p-8 rounded-lg bg-surface-container-low border border-outline-variant/25 flex flex-col justify-between">
+          <blockquote class="text-on-surface text-sm md:text-base leading-relaxed mb-8">
+            “{t.quote}”
+          </blockquote>
+          <figcaption class="flex items-center gap-3.5">
+            <img src={t.avatar} alt={t.name} class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <div class="font-headline font-bold text-sm text-primary">{t.name}</div>
+              <div class="text-xs text-secondary">{t.role}</div>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Final CTA ── -->
+  <section class="py-16 md:py-24 px-6 md:px-8">
+    <div class="max-w-5xl mx-auto bg-primary-container rounded-lg p-10 md:p-20 relative overflow-hidden text-center">
+      <div class="absolute -top-28 -left-28 w-80 h-80 bg-tertiary/20 rounded-full blur-[90px] pointer-events-none" />
+      <h2 class="text-white font-headline text-3xl md:text-5xl font-extrabold mb-6 relative z-10 leading-tight">
+        Elevate Your Practice to an <span class="text-tertiary-fixed">Art Form</span>.
+      </h2>
+      <p class="text-on-primary-container text-base md:text-lg mb-10 max-w-2xl mx-auto relative z-10">
+        Join 15,000+ elite learners redefining the standards of editorial design, digital strategy, and creative leadership.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+        <button
+          type="button"
+          data-open-auth="join"
+          class="px-10 py-4 bg-tertiary text-white font-bold text-sm rounded hover:bg-tertiary/90 transition-colors cursor-pointer"
+        >
+          Apply for Membership
+        </button>
+        <a
+          href="/certifications"
+          class="px-10 py-4 border border-white/20 text-white font-bold text-sm rounded hover:bg-white/10 transition-colors"
+        >
+          Explore Certifications
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/countdown.js';
+  </script>
+</BaseLayout>

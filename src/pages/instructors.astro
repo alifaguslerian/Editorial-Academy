@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COURSE_CATEGORIES } from '../data/courses.js';
+---
+
+<BaseLayout
+  title="Instructors"
+  description="Meet the 24 active practitioners, creative directors, and researchers teaching at The Editorial Academy."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-[1600px] mx-auto">
+    <header class="mb-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">Faculty</span>
+          <h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-primary leading-tight">
+            Instructors
+          </h1>
+          <p class="mt-5 text-lg md:text-xl text-secondary leading-relaxed font-light">
+            Active practitioners at the pinnacle of their disciplines. Click any instructor’s curriculum below to inspect the masterclass.
+          </p>
+        </div>
+
+        <div class="w-full md:w-96">
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+            <input
+              id="instructor-search"
+              type="text"
+              placeholder="Search faculty or organization..."
+              class="w-full pl-12 pr-4 py-3.5 bg-surface-container-low border-b border-outline-variant/50 focus:border-primary focus:outline-none text-sm"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Discipline Filter Pills ── -->
+    <div class="flex flex-wrap items-center gap-2.5 mb-12">
+      <span class="text-xs font-bold tracking-widest uppercase text-primary mr-2">Discipline</span>
+      <button
+        type="button"
+        data-discipline-filter="All"
+        class="px-4 py-2 text-xs font-bold tracking-widest uppercase rounded-full bg-primary text-on-primary transition-colors cursor-pointer"
+      >
+        All
+      </button>
+      {COURSE_CATEGORIES.map((disc) => (
+        <button
+          type="button"
+          data-discipline-filter={disc}
+          class="px-4 py-2 text-xs font-bold tracking-widest uppercase rounded-full bg-surface-container-low text-secondary hover:bg-surface-container transition-colors cursor-pointer"
+        >
+          {disc}
+        </button>
+      ))}
+      <span class="ml-auto text-sm text-secondary">
+        <span id="instructor-count" class="font-bold text-primary">24</span> Instructors
+      </span>
+    </div>
+
+    <div id="instructor-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"></div>
+    <p id="instructor-empty" class="hidden text-secondary text-center py-20">
+      No instructors match your search.
+    </p>
+  </main>
+
+  <script>
+    import '../scripts/instructors.js';
+  </script>
+</BaseLayout>

@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { certificationTracks, certifiedHolders } from '../data/certifications.js';
+import { courses } from '../data/courses.js';
+---
+
+<BaseLayout
+  title="Certifications"
+  description="Complete a discipline track and earn a verifiable digital credential from The Editorial Academy."
+>
+  <main class="pt-12 pb-20 px-6 md:px-8 max-w-7xl mx-auto">
+    <header class="mb-16 max-w-3xl">
+      <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-3 block">
+        Professional Credentials
+      </span>
+      <h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-primary leading-tight">
+        Certifications
+      </h1>
+      <p class="mt-5 text-lg md:text-xl text-secondary leading-relaxed font-light">
+        Complete a discipline track. Earn a verifiable digital credential. Demonstrate mastery that carries weight in the industry.
+      </p>
+    </header>
+
+    <!-- ── How It Works ── -->
+    <section class="mb-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-outline-variant/30 rounded-lg overflow-hidden bg-surface-container-lowest">
+        <div class="p-8 md:p-10 border-b md:border-b-0 md:border-r border-outline-variant/25">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-tertiary-fixed">school</span>
+          </div>
+          <span class="text-tertiary text-xs font-bold tracking-widest uppercase mb-2 block">Step 01</span>
+          <h2 class="font-headline font-bold text-xl text-primary mb-2">Enroll in a Track</h2>
+          <p class="text-secondary text-sm leading-relaxed">
+            Select a discipline track composed of curated executive masterclasses tailored to your craft.
+          </p>
+        </div>
+        <div class="p-8 md:p-10 border-b md:border-b-0 md:border-r border-outline-variant/25">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-tertiary-fixed">checklist</span>
+          </div>
+          <span class="text-tertiary text-xs font-bold tracking-widest uppercase mb-2 block">Step 02</span>
+          <h2 class="font-headline font-bold text-xl text-primary mb-2">Complete All Courses</h2>
+          <p class="text-secondary text-sm leading-relaxed">
+            Study at your own pace and submit capstone critiques reviewed by active faculty practitioners.
+          </p>
+        </div>
+        <div class="p-8 md:p-10">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-6">
+            <span class="material-symbols-outlined text-tertiary-fixed">verified</span>
+          </div>
+          <span class="text-tertiary text-xs font-bold tracking-widest uppercase mb-2 block">Step 03</span>
+          <h2 class="font-headline font-bold text-xl text-primary mb-2">Earn Your Credential</h2>
+          <p class="text-secondary text-sm leading-relaxed">
+            Receive a permanent digital certificate and public Verification ID ready for LinkedIn and portfolios.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5 Expandable Discipline Tracks ── -->
+    <section id="tracks" class="mb-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Tracks</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-headline tracking-tight text-primary">
+            5 Discipline Tracks
+          </h2>
+        </div>
+        <a href="/curricula" class="text-primary font-bold border-b border-primary/30 pb-1 hover:border-primary text-sm self-start sm:self-auto">
+          Browse All 24 Courses
+        </a>
+      </div>
+
+      <div class="space-y-4">
+        {certificationTracks.map((track, idx) => {
+          const trackCourses = courses.filter((c) => track.courseIds.includes(c.id));
+          return (
+            <div class="rounded-lg border border-outline-variant/35 bg-surface-container-lowest overflow-hidden">
+              <button
+                type="button"
+                data-track-toggle={`track-panel-${track.id}`}
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                class="w-full p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left hover:bg-surface-container-low/60 transition-colors cursor-pointer"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-surface-container text-tertiary">
+                      {track.discipline}
+                    </span>
+                    <span class="text-xs text-secondary">{track.courseCount} Courses · {track.duration}</span>
+                  </div>
+                  <h3 class="font-headline font-extrabold text-xl md:text-2xl text-primary">{track.title}</h3>
+                  <p class="text-sm text-secondary mt-1 max-w-2xl">{track.description}</p>
+                </div>
+
+                <div class="flex items-center gap-4 shrink-0">
+                  <div class="text-left md:text-right">
+                    <span class="font-headline font-extrabold text-2xl text-primary block">${track.tuition}</span>
+                    <span class="text-[10px] uppercase tracking-widest text-secondary">Track Bundle</span>
+                  </div>
+                  <span
+                    data-track-chevron
+                    class="material-symbols-outlined text-primary transition-transform duration-200"
+                    style={idx === 0 ? 'transform: rotate(180deg)' : ''}
+                  >
+                    expand_more
+                  </span>
+                </div>
+              </button>
+
+              <div id={`track-panel-${track.id}`} class:list={['accordion-panel', idx === 0 && 'is-open']}>
+                <div class="px-6 md:px-8 pb-6 md:pb-8 pt-2 border-t border-outline-variant/20 bg-surface-container-low/40">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 pt-4">
+                    {trackCourses.map((c, i) => (
+                      <button
+                        type="button"
+                        data-open-course={c.id}
+                        class="flex items-center justify-between gap-3 p-3.5 rounded bg-background border border-outline-variant/25 hover:border-primary text-left transition-colors cursor-pointer"
+                      >
+                        <div class="min-w-0">
+                          <span class="text-[10px] font-bold text-tertiary uppercase tracking-widest block">
+                            Course 0{i + 1} · {c.duration}
+                          </span>
+                          <span class="font-headline font-bold text-sm text-primary block truncate">{c.title}</span>
+                          <span class="text-xs text-secondary">{c.instructor}</span>
+                        </div>
+                        <span class="material-symbols-outlined text-secondary text-[18px] shrink-0">open_in_new</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <span class="text-xs text-secondary">
+                      Includes instructor-reviewed capstone &amp; permanent Credential ID ({track.code}).
+                    </span>
+                    <button
+                      type="button"
+                      data-enroll-track={track.id}
+                      class="px-6 py-2.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-primary/85 transition-colors cursor-pointer"
+                    >
+                      Add Track Courses to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- ── Interactive Digital Credential Preview ── -->
+    <section class="mb-24 bg-primary-container rounded-lg overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 p-8 md:p-14 flex flex-col justify-center">
+          <span class="text-tertiary-fixed text-xs font-bold tracking-widest uppercase mb-4 block">
+            Interactive Credential Preview
+          </span>
+          <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
+            Preview Your Verified Certificate
+          </h2>
+          <p class="text-on-primary-container text-sm md:text-base leading-relaxed mb-8">
+            Type your name and select a discipline track to preview how your permanent Editorial Academy credential will appear on portfolios and LinkedIn.
+          </p>
+
+          <div class="space-y-4 max-w-md">
+            <div>
+              <label for="cert-name-input" class="block text-[11px] font-bold uppercase tracking-widest text-on-primary-container mb-1.5">
+                Recipient Name
+              </label>
+              <input
+                id="cert-name-input"
+                type="text"
+                maxlength="48"
+                placeholder="e.g. Elena Vance"
+                class="w-full px-4 py-3 rounded bg-white/10 border border-white/20 text-white placeholder:text-white/40 text-sm focus:border-tertiary-fixed focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="cert-track-select" class="block text-[11px] font-bold uppercase tracking-widest text-on-primary-container mb-1.5">
+                Discipline Track
+              </label>
+              <select
+                id="cert-track-select"
+                class="w-full px-4 py-3 rounded bg-[#1b2640] border border-white/20 text-white text-sm focus:border-tertiary-fixed focus:outline-none"
+              >
+                {certificationTracks.map((t) => (
+                  <option value={t.id}>{t.title}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-8 md:p-14 flex items-center justify-center bg-black/20">
+          <div class="w-full max-w-md rounded-lg bg-[#fcf8fa] text-primary p-8 shadow-2xl border-2 border-tertiary/50 relative">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4 mb-6">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-tertiary block">
+                  The Editorial Academy
+                </span>
+                <span class="text-[11px] text-secondary">Official Digital Credential</span>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-tertiary-fixed text-[20px]">verified</span>
+              </div>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-widest text-outline mb-1">Awarded To</p>
+            <p id="cert-preview-name" class="font-headline text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-5 break-words">
+              Elena Vance
+            </p>
+
+            <p class="text-[11px] uppercase tracking-widest text-outline mb-1">For Completing</p>
+            <p id="cert-preview-track" class="font-headline font-bold text-base text-tertiary mb-6">
+              Certified Visual Narrative Director
+            </p>
+
+            <div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-outline block">Credential ID</span>
+                <code id="cert-preview-id" class="font-mono font-bold text-primary">EA-VN-2026-EV849</code>
+              </div>
+              <button
+                id="cert-copy-id"
+                type="button"
+                class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-highest text-[11px] font-bold text-primary transition-colors cursor-pointer"
+              >
+                Copy ID
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Certified Alumni ── -->
+    <section>
+      <div class="mb-10 max-w-xl">
+        <span class="text-xs font-bold tracking-[0.2em] text-tertiary uppercase mb-2 block">Alumni</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold font-headline tracking-tight text-primary">
+          Certified Practitioners
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {certifiedHolders.map((h) => (
+          <article class="p-6 rounded-lg bg-surface-container-lowest border border-outline-variant/30">
+            <div class="flex items-center gap-3.5 mb-4">
+              <img src={h.avatar} alt={h.name} class="w-12 h-12 rounded-full object-cover" />
+              <div>
+                <h3 class="font-headline font-bold text-sm text-primary">{h.name}</h3>
+                <p class="text-xs text-secondary">{h.role}, {h.company}</p>
+              </div>
+            </div>
+            <p class="text-xs font-semibold text-tertiary mb-1">{h.track}</p>
+            <span class="text-[11px] text-outline">Issued {h.year} · Verified</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/certifications.js';
+  </script>
+</BaseLayout>
