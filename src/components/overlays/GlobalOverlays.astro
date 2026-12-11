@@ -1,0 +1,269 @@
+<!-- ── Cart Drawer ── -->
+<div id="cart-drawer" data-overlay class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Enrollment Cart">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-background shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-outline-variant/30">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary block">Enrollment</span>
+        <h2 class="font-headline font-extrabold text-xl text-primary">Your Cart</h2>
+      </div>
+      <button type="button" data-close-overlay aria-label="Close cart" class="p-2 rounded-full hover:bg-surface-container cursor-pointer">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-4">
+      <div id="cart-confirm-banner" class="hidden mb-4 p-4 rounded bg-primary-container text-white">
+        <p class="font-headline font-bold text-sm text-tertiary-fixed mb-1">Enrollment Confirmed (Demo)</p>
+        <p class="text-xs text-on-primary-container leading-relaxed">
+          Your preview order has been processed locally. No payment was charged.
+        </p>
+      </div>
+
+      <div id="cart-empty-state" class="py-16 text-center">
+        <span class="material-symbols-outlined text-4xl text-outline mb-3 block">shopping_bag</span>
+        <p class="font-headline font-bold text-primary mb-1">Your cart is empty</p>
+        <p class="text-xs text-secondary mb-6">Explore our 24 executive masterclasses to begin building your curriculum.</p>
+        <a href="/curricula" class="inline-block px-6 py-2.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded">
+          Browse Curricula
+        </a>
+      </div>
+
+      <div id="cart-items-list"></div>
+    </div>
+
+    <div class="p-6 border-t border-outline-variant/30 bg-surface-container-low">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-secondary">Subtotal</span>
+        <span id="cart-subtotal" class="font-headline font-extrabold text-2xl text-primary">$0</span>
+      </div>
+      <button
+        id="cart-checkout-btn"
+        type="button"
+        class="w-full py-3.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-primary/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+      >
+        Complete Demo Enrollment
+      </button>
+    </div>
+  </aside>
+</div>
+
+<!-- ── Bookmarks Drawer ── -->
+<div id="bookmarks-drawer" data-overlay class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Saved Bookmarks">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-background shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-outline-variant/30">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary block">Reading & Study List</span>
+        <h2 class="font-headline font-extrabold text-xl text-primary">Saved Bookmarks</h2>
+      </div>
+      <button type="button" data-close-overlay aria-label="Close bookmarks" class="p-2 rounded-full hover:bg-surface-container cursor-pointer">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-4">
+      <div id="bookmarks-empty-state" class="py-16 text-center">
+        <span class="material-symbols-outlined text-4xl text-outline mb-3 block">bookmark_border</span>
+        <p class="font-headline font-bold text-primary mb-1">Nothing saved yet</p>
+        <p class="text-xs text-secondary">Bookmark any masterclass or library reading to return to it anytime.</p>
+      </div>
+      <div id="bookmarks-items-list"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── Course Detail Modal ── -->
+<div id="course-detail-modal" data-overlay class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Course Details">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/70 backdrop-blur-xs"></div>
+  <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-background rounded-lg shadow-2xl border border-outline-variant/30">
+    <button
+      type="button"
+      data-close-overlay
+      aria-label="Close course details"
+      class="absolute top-4 right-4 z-20 p-2 rounded-full bg-background/90 text-primary hover:bg-surface-container cursor-pointer"
+    >
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <div class="aspect-video w-full bg-surface-container overflow-hidden">
+      <img id="cd-img" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80" alt="Course preview" class="w-full h-full object-cover" />
+    </div>
+
+    <div class="p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span id="cd-category" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-surface-container text-primary rounded-sm"></span>
+        <span id="cd-level" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-secondary-container text-on-secondary-container rounded-sm"></span>
+        <span class="ml-auto flex items-center gap-1 text-xs font-bold text-primary">
+          <span class="material-symbols-filled text-tertiary text-[16px]">star</span>
+          <span id="cd-rating">4.9</span>
+        </span>
+      </div>
+
+      <h3 id="cd-title" class="font-headline text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-3"></h3>
+      <p id="cd-summary" class="text-secondary text-sm sm:text-base leading-relaxed mb-6"></p>
+
+      <div class="flex items-center justify-between flex-wrap gap-4 py-4 border-y border-outline-variant/25 mb-6">
+        <div class="flex items-center gap-3">
+          <img id="cd-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="Instructor portrait" class="w-10 h-10 rounded-full object-cover bg-surface-container" />
+          <div>
+            <p id="cd-instructor" class="font-headline font-bold text-sm text-primary"></p>
+            <p id="cd-role" class="text-xs text-secondary"></p>
+          </div>
+        </div>
+        <span id="cd-duration" class="text-xs font-medium text-secondary"></span>
+      </div>
+
+      <div class="mb-8">
+        <h4 class="font-headline text-xs font-bold uppercase tracking-widest text-primary mb-3">Curriculum Syllabus</h4>
+        <ul id="cd-syllabus" class="space-y-2.5"></ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-outline-variant/25">
+        <div class="flex items-baseline gap-2">
+          <span id="cd-price" class="font-headline font-extrabold text-3xl text-primary"></span>
+          <span id="cd-orig-price" class="text-sm text-outline line-through"></span>
+          <span class="text-xs text-secondary ml-1">Lifetime Access</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            id="cd-bookmark-btn"
+            type="button"
+            class="px-5 py-3 text-xs font-bold uppercase tracking-widest border border-outline-variant/50 text-primary rounded hover:bg-surface-container transition-colors cursor-pointer"
+          >
+            Save Course
+          </button>
+          <button
+            id="cd-cart-btn"
+            type="button"
+            class="px-6 py-3 text-xs font-bold uppercase tracking-widest bg-primary text-on-primary rounded hover:bg-primary/85 transition-colors cursor-pointer"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Generic Reader Modal (Library, Press, Help Center) ── -->
+<div id="reader-modal" data-overlay class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Article Reader">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/70 backdrop-blur-xs"></div>
+  <div class="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-background rounded-lg shadow-2xl border border-outline-variant/30 p-6 sm:p-10">
+    <button
+      type="button"
+      data-close-overlay
+      aria-label="Close reader"
+      class="absolute top-5 right-5 p-2 rounded-full hover:bg-surface-container cursor-pointer"
+    >
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <span id="reader-tag" class="text-[11px] font-bold uppercase tracking-widest text-tertiary block mb-2"></span>
+    <h3 id="reader-title" class="font-headline text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-2 pr-8"></h3>
+    <p id="reader-meta" class="text-xs text-secondary mb-6 pb-4 border-b border-outline-variant/25"></p>
+    <div id="reader-body"></div>
+  </div>
+</div>
+
+<!-- ── Watch Intro Modal ── -->
+<div id="video-modal" data-overlay class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Academy Introduction">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/80 backdrop-blur-xs"></div>
+  <div class="relative z-10 w-full max-w-3xl bg-primary-container text-white rounded-lg overflow-hidden shadow-2xl border border-white/10">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+      <span class="text-xs font-bold uppercase tracking-widest text-tertiary-fixed">Academy Film · 02:45</span>
+      <button type="button" data-close-overlay aria-label="Close video" class="p-1.5 rounded-full hover:bg-white/10 cursor-pointer">
+        <span class="material-symbols-outlined text-white">close</span>
+      </button>
+    </div>
+    <div class="p-8 sm:p-14 text-center bg-gradient-to-br from-primary-container via-[#1a243d] to-primary-container">
+      <div class="w-16 h-16 rounded-full bg-tertiary/20 border border-tertiary/50 flex items-center justify-center mx-auto mb-6">
+        <span class="material-symbols-outlined text-tertiary-fixed text-3xl">movie</span>
+      </div>
+      <h3 class="font-headline text-2xl sm:text-3xl font-extrabold mb-3">
+        Crafted for Those Who Shape Culture
+      </h3>
+      <p class="text-on-primary-container text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+        Step inside studios in Copenhagen, London, Paris, and Tokyo as 24 active creative directors share the grids, editorial frameworks, and leadership habits behind iconic publications.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/curricula" class="px-6 py-3 bg-tertiary text-white text-xs font-bold uppercase tracking-widest rounded hover:bg-tertiary/90 transition-colors">
+          Explore 24 Masterclasses
+        </a>
+        <a href="/instructors" class="px-6 py-3 border border-white/20 text-white text-xs font-bold uppercase tracking-widest rounded hover:bg-white/10 transition-colors">
+          Meet the Faculty
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Auth / Join Elite Demo Modal ── -->
+<div id="auth-modal" data-overlay class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Member Access">
+  <div data-close-overlay class="absolute inset-0 bg-primary-container/70 backdrop-blur-xs"></div>
+  <div class="relative z-10 w-full max-w-md bg-background rounded-lg shadow-2xl border border-outline-variant/30 p-8">
+    <button
+      type="button"
+      data-close-overlay
+      aria-label="Close member access modal"
+      class="absolute top-4 right-4 p-2 rounded-full hover:bg-surface-container cursor-pointer"
+    >
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary block mb-2">Interactive Preview</span>
+    <h3 id="auth-title" class="font-headline text-2xl font-extrabold text-primary mb-2">Member Sign In</h3>
+    <p id="auth-subtitle" class="text-xs sm:text-sm text-secondary mb-6 leading-relaxed"></p>
+
+    <form id="auth-form" class="space-y-4">
+      <div>
+        <label for="auth-name-input" class="block text-xs font-bold uppercase tracking-widest text-primary mb-1.5">Display Name</label>
+        <input
+          id="auth-name-input"
+          type="text"
+          required
+          placeholder="e.g. Elena Vance"
+          class="w-full px-4 py-3 text-sm bg-surface-container-low border border-outline-variant/40 rounded focus:border-primary focus:outline-none"
+        />
+      </div>
+      <div>
+        <label for="auth-email-input" class="block text-xs font-bold uppercase tracking-widest text-primary mb-1.5">Email Address</label>
+        <input
+          id="auth-email-input"
+          type="email"
+          required
+          placeholder="you@studio.com"
+          class="w-full px-4 py-3 text-sm bg-surface-container-low border border-outline-variant/40 rounded focus:border-primary focus:outline-none"
+        />
+      </div>
+      <button
+        type="submit"
+        class="w-full py-3.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-primary/85 transition-colors cursor-pointer"
+      >
+        Continue to Preview
+      </button>
+    </form>
+
+    <div id="auth-signed-in" class="hidden space-y-5">
+      <div class="p-4 rounded bg-surface-container-low border border-outline-variant/30">
+        <p id="auth-user-name" class="font-headline font-bold text-primary"></p>
+        <p id="auth-user-email" class="text-xs text-secondary mt-0.5"></p>
+      </div>
+      <button
+        id="auth-signout-btn"
+        type="button"
+        class="w-full py-3 border border-outline-variant/50 text-xs font-bold uppercase tracking-widest text-primary rounded hover:bg-surface-container transition-colors cursor-pointer"
+      >
+        Sign Out
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast Notification ── -->
+<div
+  id="ea-toast"
+  role="status"
+  aria-live="polite"
+  class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded bg-primary-container text-white text-xs font-bold tracking-wide shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-200"
+></div>

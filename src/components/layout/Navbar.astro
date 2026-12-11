@@ -1,0 +1,108 @@
+---
+import { primaryNavLinks } from '../../data/navigation.js';
+
+const { currentPath = '/' } = Astro.props;
+
+function isActive(href) {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<nav
+  id="site-navbar"
+  class="fixed top-0 left-0 right-0 z-50 bg-background/85 glass-nav border-b border-outline-variant/25 transition-shadow duration-200"
+  aria-label="Primary Navigation"
+>
+  <div class="flex items-center justify-between w-full px-6 md:px-8 py-4 max-w-[1920px] mx-auto">
+    <div class="flex items-center gap-10 lg:gap-12">
+      <a
+        href="/"
+        class="text-xl md:text-2xl font-black text-primary tracking-tighter font-headline hover:opacity-80 transition-opacity"
+      >
+        The Editorial Academy
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        {primaryNavLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'font-headline tracking-tight text-sm transition-colors duration-200 pb-1',
+                active
+                  ? 'text-primary font-bold border-b-2 border-primary'
+                  : 'text-secondary font-medium hover:text-primary',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-4">
+      <button
+        type="button"
+        data-open-bookmarks
+        aria-label="Open saved bookmarks"
+        class="relative p-2 rounded-full text-secondary hover:text-primary hover:bg-surface-container transition-colors cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[22px]">bookmark</span>
+        <span
+          data-bookmarks-count
+          class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-tertiary text-white text-[10px] font-bold flex items-center justify-center"
+        >
+          0
+        </span>
+      </button>
+
+      <button
+        type="button"
+        data-open-cart
+        aria-label="Open enrollment cart"
+        class="relative p-2 rounded-full text-secondary hover:text-primary hover:bg-surface-container transition-colors cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+        <span
+          data-cart-count
+          class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center"
+        >
+          0
+        </span>
+      </button>
+
+      <div class="hidden sm:flex items-center gap-3 ml-2">
+        <button
+          type="button"
+          data-open-auth="signin"
+          data-auth-trigger-label
+          class="px-4 py-2 text-sm font-semibold text-primary hover:opacity-70 transition-opacity cursor-pointer"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          data-open-auth="join"
+          class="px-5 py-2 text-sm font-bold bg-primary text-on-primary rounded hover:bg-primary/85 transition-colors cursor-pointer"
+        >
+          Join Elite
+        </button>
+      </div>
+
+      <button
+        id="hamburger-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden p-2 rounded-md text-primary hover:bg-surface-container transition-colors cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[24px]" data-hamburger-icon>menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
