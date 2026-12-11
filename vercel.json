@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/curricula.html", "destination": "/curricula", "permanent": true },
+    { "source": "/library.html", "destination": "/library", "permanent": true },
+    { "source": "/instructors.html", "destination": "/instructors", "permanent": true },
+    { "source": "/certifications.html", "destination": "/certifications", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/careers.html", "destination": "/careers", "permanent": true },
+    { "source": "/press.html", "destination": "/press", "permanent": true },
+    { "source": "/HelpCenter.html", "destination": "/help-center", "permanent": true },
+    { "source": "/help-center.html", "destination": "/help-center", "permanent": true },
+    { "source": "/termsofservice.html", "destination": "/terms", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
+  ]
+}

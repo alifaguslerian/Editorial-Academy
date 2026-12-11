@@ -1,0 +1,17 @@
+{
+  "name": "editorial-academy",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "description": "The Editorial Academy — luxury editorial education platform built with Astro, pure JavaScript, and Tailwind CSS v4.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
